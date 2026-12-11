@@ -82,7 +82,7 @@ impl Config {
             tinfoil_model,
             tinfoil_reasoning_effort,
             tinfoil_embedding_model: std::env::var("TINFOIL_EMBEDDING_MODEL")
-                .unwrap_or_else(|_| "nomic-embed-text".to_string()),
+                .unwrap_or_else(|_| "qwen-embed-text".to_string()),
             tinfoil_vision_model: std::env::var("TINFOIL_VISION_MODEL")
                 .unwrap_or_else(|_| "qwen3-vl-30b".to_string()),
 
@@ -204,7 +204,7 @@ mod tests {
         std::env::set_var("TINFOIL_API_KEY", "test-key");
         std::env::set_var("TINFOIL_MODEL", "kimi-k2-6");
         std::env::set_var("TINFOIL_REASONING_EFFORT", "high");
-        std::env::set_var("TINFOIL_EMBEDDING_MODEL", "nomic-embed-text");
+        std::env::set_var("TINFOIL_EMBEDDING_MODEL", "qwen-embed-text");
         std::env::set_var("TINFOIL_VISION_MODEL", "qwen3-vl-30b");
 
         std::env::set_var("MAPLE_API_URL", "http://maple.invalid/v1");
@@ -219,7 +219,7 @@ mod tests {
         assert_eq!(config.tinfoil_api_key.as_deref(), Some("test-key"));
         assert_eq!(config.tinfoil_model, "kimi-k2-6");
         assert_eq!(config.tinfoil_reasoning_effort, NativeReasoningEffort::High);
-        assert_eq!(config.tinfoil_embedding_model, "nomic-embed-text");
+        assert_eq!(config.tinfoil_embedding_model, "qwen-embed-text");
         assert_eq!(config.tinfoil_vision_model, "qwen3-vl-30b");
         assert_eq!(config.maple_api_url, "http://maple.invalid/v1");
         assert_eq!(config.maple_api_key.as_deref(), Some("maple-key"));

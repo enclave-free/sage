@@ -115,7 +115,7 @@ start:
         -e TINFOIL_API_KEY="$TINFOIL_API_KEY" \
         -e TINFOIL_MODEL="${TINFOIL_MODEL:-glm-5-3-flash}" \
         -e TINFOIL_REASONING_EFFORT="${TINFOIL_REASONING_EFFORT:-low}" \
-        -e TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-nomic-embed-text}" \
+        -e TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-qwen-embed-text}" \
         -e TINFOIL_VISION_MODEL="${TINFOIL_VISION_MODEL:-qwen3-vl-30b}" \
         $MESSENGER_ENV \
         -e BRAVE_API_KEY="$BRAVE_API_KEY" \
@@ -212,7 +212,7 @@ restart:
         -e TINFOIL_API_KEY="$TINFOIL_API_KEY" \
         -e TINFOIL_MODEL="${TINFOIL_MODEL:-glm-5-3-flash}" \
         -e TINFOIL_REASONING_EFFORT="${TINFOIL_REASONING_EFFORT:-low}" \
-        -e TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-nomic-embed-text}" \
+        -e TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-qwen-embed-text}" \
         -e TINFOIL_VISION_MODEL="${TINFOIL_VISION_MODEL:-qwen3-vl-30b}" \
         $MESSENGER_ENV \
         -e BRAVE_API_KEY="$BRAVE_API_KEY" \

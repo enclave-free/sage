@@ -16728,7 +16728,7 @@ mod tests {
         assert_eq!(payload["runtime_config"]["TINFOIL_REASONING_EFFORT"], "max");
         assert_eq!(
             payload["runtime_config"]["TINFOIL_EMBEDDING_MODEL"],
-            "nomic-embed-text"
+            "qwen-embed-text"
         );
         assert_eq!(
             payload["runtime_config"]["FRONTEND_URL"],
@@ -16759,7 +16759,7 @@ mod tests {
             tinfoil_api_key: Some(secret.to_string()),
             tinfoil_model: "glm-5-2".to_string(),
             tinfoil_reasoning_effort: NativeReasoningEffort::Max,
-            tinfoil_embedding_model: "nomic-embed-text".to_string(),
+            tinfoil_embedding_model: "qwen-embed-text".to_string(),
             tinfoil_vision_model: "qwen3-vl-30b".to_string(),
             database_url: "postgres://sage:sage@localhost:5434/sage".to_string(),
             messenger_type: crate::config::MessengerType::Signal,

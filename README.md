@@ -110,7 +110,7 @@ TINFOIL_API_URL=http://localhost:8089/v1
 TINFOIL_API_KEY=your-key
 TINFOIL_MODEL=glm-5-3-flash
 TINFOIL_REASONING_EFFORT=low
-TINFOIL_EMBEDDING_MODEL=nomic-embed-text
+TINFOIL_EMBEDDING_MODEL=qwen-embed-text
 ENCLAVE_WEB_PORT=3000
 ENCLAVE_BACKEND_URL=http://core-backend:8000
 INTERNAL_AGENT_TOKEN=dev-internal-agent-token
@@ -134,3 +134,17 @@ For the current branch story, start with:
 - [`TODO.md`](TODO.md)
 
 Older design docs such as `docs/brainstorm.md`, `docs/roadmap.md`, and `docs/SAGE_V2_DESIGN.md` are now historical background only.
+
+### Upgrading Nomic memory to Qwen
+
+The web runtime uses `qwen-embed-text` with 1,024 dimensions through the
+Tinfoil proxy. The database migration requires pgvector with HNSW support.
+It retains 768-dimensional values in `embedding_nomic` and creates empty
+`embedding` columns for messages, passages and summaries. A change of dimensions
+alone cannot convert vectors between these models.
+
+For existing installations, stage the backfill with the parent Enclave
+repository's `scripts/migrate_qwen.py` before switching the model. Keep writers
+offline until the backfill completes and search is verified. Follow
+`docs/qwen-embeddings.md` in that repository for the upgrade and rollback.
+A fresh installation needs no backfill.

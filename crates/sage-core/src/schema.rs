@@ -47,7 +47,7 @@ diesel::table! {
         user_id -> Text,
         role -> Text,
         content -> Text,
-        // embedding handled via raw SQL due to pgvector complexity
+        // embedding and rollback-only embedding_nomic are handled via raw SQL
         sequence_id -> Int8,
         tool_calls -> Nullable<Jsonb>,
         tool_results -> Nullable<Jsonb>,
@@ -65,6 +65,7 @@ diesel::table! {
         agent_id -> Text,
         content -> Text,
         embedding -> Nullable<Vector>,
+        embedding_nomic -> Nullable<Vector>,
         tags -> Array<Text>,
         created_at -> Timestamptz,
     }
@@ -81,6 +82,7 @@ diesel::table! {
         to_sequence_id -> Int8,
         content -> Text,
         embedding -> Nullable<Vector>,
+        embedding_nomic -> Nullable<Vector>,
         previous_summary_id -> Nullable<Uuid>,
         created_at -> Timestamptz,
     }
