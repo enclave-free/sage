@@ -1,15 +1,15 @@
 //! Embedding Service
 //!
 //! Shared embedding generation for all memory tiers.
-//! Uses a Tinfoil/OpenAI-compatible embeddings API with nomic-embed-text
-//! output (768 dimensions).
+//! Uses a Tinfoil/OpenAI-compatible embeddings API with qwen-embed-text
+//! output (1024 dimensions).
 
 #![allow(dead_code)]
 
 use anyhow::{Context, Result};
 
-/// Embedding dimension for nomic-embed-text
-pub const EMBEDDING_DIM: usize = 768;
+/// Embedding dimension for qwen-embed-text
+pub const EMBEDDING_DIM: usize = 1024;
 
 /// Shared embedding service for generating vector embeddings
 #[derive(Clone)]
@@ -156,6 +156,6 @@ mod tests {
 
     #[test]
     fn embedding_dimension_is_expected() {
-        assert_eq!(EMBEDDING_DIM, 768);
+        assert_eq!(EMBEDDING_DIM, 1024);
     }
 }

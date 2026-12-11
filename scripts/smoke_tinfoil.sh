@@ -55,7 +55,7 @@ KEEP_STACK_ON_FAILURE="${KEEP_STACK_ON_FAILURE:-0}"
 export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-sage-smoke}"
 export TINFOIL_MODEL="${TINFOIL_MODEL:-glm-5-3-flash}"
 export TINFOIL_REASONING_EFFORT="${TINFOIL_REASONING_EFFORT:-low}"
-export TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-nomic-embed-text}"
+export TINFOIL_EMBEDDING_MODEL="${TINFOIL_EMBEDDING_MODEL:-qwen-embed-text}"
 export TINFOIL_VISION_MODEL="${TINFOIL_VISION_MODEL:-qwen3-vl-30b}"
 export TINFOIL_ROUTER_HOST="${TINFOIL_ROUTER_HOST:-inference.tinfoil.sh}"
 export TINFOIL_ROUTER_REPO="${TINFOIL_ROUTER_REPO:-tinfoilsh/confidential-model-router}"
@@ -229,7 +229,7 @@ if embedding_response.status_code != 200:
     )
 
 embedding = embedding_response.json()["data"][0]["embedding"]
-if len(embedding) != 768:
+if len(embedding) != 1024:
     raise SystemExit(f"FAIL embeddings dimension: {len(embedding)}")
 if not all(isinstance(value, (int, float)) for value in embedding):
     raise SystemExit("FAIL embeddings contain non-numeric values")

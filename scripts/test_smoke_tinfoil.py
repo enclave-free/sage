@@ -22,7 +22,7 @@ class SmokeModeTests(unittest.TestCase):
             status = 404 if model in (failing_model, "definitely-not-a-real-model") else 200
             body = {"model": model, "choices": [{"finish_reason": "stop", "message": {
                 "content": "red square" if model == "vision" else "OK"}}],
-                "data": [{"embedding": [0.0] * 768}]}
+                "data": [{"embedding": [0.0] * 1024}]}
             return types.SimpleNamespace(status_code=status, text="missing", json=lambda: body)
 
         env = dict(TINFOIL_API_URL="http://unused/v1", TINFOIL_API_KEY="test",
